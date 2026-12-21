@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resonance</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <div class="ambientBg" aria-hidden="true"></div>
+
+  <div class="workspace">
+    <aside class="nav">
+      <div class="brand">
+        <img id="brandLogo" class="logo" src="resonance-icon-dark.png" width="40" height="40" alt="">
+        <div class="brandText">
+          <span>Resonance</span>
+          <small>STUDIO</small>
+        </div>
+      </div>
+
+      <nav id="sources">
+        <button data-source="home" class="selected">
+          <i class="hm">✦</i>
+          <span>Главная</span>
+        </button>
+        <button data-source="all">
+          <i>◉</i>
+          <span>Медиатека</span>
+          <em class="navBadge" id="cnt-all"></em>
+        </button>
+        <div class="navDivider">Сервисы</div>
+        <button data-source="ya">
+          <i class="ya">✳</i>
+          <span>Яндекс Музыка</span>
+          <em class="navBadge" id="cnt-ya"></em>
+        </button>
+        <button data-source="sc">
+          <i class="sc">☁</i>
+          <span>SoundCloud</span>
+          <em class="navBadge" id="cnt-sc"></em>
+        </button>
+        <button data-source="sp">
+          <i class="sp">≋</i>
+          <span>Spotify</span>
+          <em class="navBadge" id="cnt-sp"></em>
+        </button>
+        <button data-source="local">
+          <i>♫</i>
+          <span>Мои файлы</span>
+          <em class="navBadge" id="cnt-local"></em>
+        </button>
+        <div class="navDivider">Приложение</div>
+        <button data-source="settings">
+          <i>⚙</i>
+          <span>Настройки</span>
+        </button>
+      </nav>
+
+      <div class="navFooter">
+        <button id="addfile" class="add">＋ Добавить аудио</button>
+      </div>
+    </aside>
+
+    <main id="mainScroll">
+      <header class="topbar">
+        <label class="search">
+          <span>⌕</span>
+          <input id="query" type="search" placeholder="Поиск в коллекции или Enter для каталогов…" aria-label="Поиск музыки">
+        </label>
+        <button id="sync" title="Обновить коллекции (⌘R)" aria-label="Обновить коллекции">⟳</button>
+        <button id="queueToggle" type="button" aria-controls="queuePanel" aria-expanded="false">Очередь</button>
+      </header>
+
+      <section class="hero" id="hero">
+        <canvas id="heroCanvas" class="heroCanvas" aria-hidden="true"></canvas>
+        <div class="sleeve" aria-hidden="true">
+          <div class="disc"></div>
+        </div>
+        <div class="heroInner">
+          <div id="heroCover" class="heroCover hidden" aria-hidden="true"></div>
+          <div class="heroText">
+            <div class="heroEyebrow">
+              <span id="heroSource">RESONANCE</span>
+            </div>
+            <h1 id="heroTitle">Моя музыка</h1>
+            <p id="heroArtist">Личная коллекция</p>
+            <div class="heroActions">
+              <button id="mix">▶ Слушать микс</button>
+              <button id="freshMix" class="heroSecondary">✦ Свежий микс</button>
+              <button id="heroLogin" class="heroSecondary hidden">Войти в сервис</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="widgetWrap" class="widgetWrap hidden">
+        <div class="widgetHead">
+          <span id="widgetTitle">Встроенный плеер</span>
+          <div class="widgetBtns">
+            <button id="widgetToggle" title="Свернуть или развернуть виджет">Свернуть</button>
+          </div>
+        </div>
+        <div id="widgetSlot"></div>
+      </div>
+
+      <div id="states"></div>
+      <div id="status" role="status"></div>
+
+      <!-- Home Page View -->
+      <div id="homeView" class="homeView"></div>
+
+      <!-- Library & Search List View -->
+      <div id="listView" class="listView hidden">
+        <div class="section">
+          <h2 id="heading">Медиатека</h2>
+          <span id="count"></span>
+        </div>
+        <div id="rows"></div>
+      </div>
+
+      <!-- Settings View -->
+      <div id="settingsView" class="settingsView hidden"></div>
+    </main>
+
+    <aside class="queue" id="queuePanel" aria-label="Очередь воспроизведения">
+      <div class="queueHead">
+        <h2>Очередь <span id="queueCount"></span></h2>
+        <button id="clearQueue" class="clearBtn hidden" title="Очистить очередь">Очистить</button>
+        <button id="queueClose" class="clearBtn" type="button" aria-label="Закрыть очередь">✕</button>
+      </div>
+      <div id="queueRows"></div>
+    </aside>
+  </div>
+
+  <!-- Full-Window Karaoke & Lyrics Stage (Hybrid <-> Fullscreen) -->
+  <section id="lyricsStage" class="lyricsStage hidden" data-layout="hybrid" aria-label="Текст песни и караоке" aria-hidden="true">
+    <div class="lyricsBackdrop" aria-hidden="true">
+      <div id="lyricsBackdropImg" class="lyricsBackdropImg"></div>
+      <div class="lyricsBackdropMesh"></div>
+    </div>
+
+    <header class="lyricsTopbar">
+      <div class="lyricsMiniHead">
+        <div id="lyricsMiniArt" class="lyricsMiniArt">♫</div>
+        <div class="lyricsMiniMeta">
+          <strong id="lyricsMiniTitle">Выбери трек</strong>
+          <small id="lyricsMiniArtist">Resonance</small>
+        </div>
+        <span id="lyricsMiniBadge" class="lyricsPill accent hidden">КАРАОКЕ</span>
+      </div>
+
+      <div class="lyricsControls">
+        <div id="lyricsOffsetWrap" class="lyricsOffsetWrap hidden" title="Подстройка синхронизации текста">
+          <button id="lyricsOffsetMinus" type="button" aria-label="Сдвинуть текст раньше">−0.25с</button>
+          <button id="lyricsOffsetReset" type="button" title="Сбросить сдвиг" aria-label="Сбросить сдвиг синхронизации"><span id="lyricsOffsetVal">0.0с</span></button>
+          <button id="lyricsOffsetPlus" type="button" aria-label="Сдвинуть текст позже">+0.25с</button>
+        </div>
+
+        <div class="lyricsModeSeg" role="group" aria-label="Режим экрана текста">
+          <button id="lyricsModeHybrid" type="button" data-mode="hybrid" aria-pressed="true">Гибрид</button>
+          <button id="lyricsModeFull" type="button" data-mode="full" aria-pressed="false">Весь экран</button>
+        </div>
+
+        <button id="lyricsClose" class="lyricsCloseBtn" type="button" title="Закрыть караоке (Esc)" aria-label="Закрыть режим караоке">✕</button>
+      </div>
+    </header>
+
+    <div class="lyricsGrid">
+      <aside class="lyricsShowcase">
+        <button id="lyricsCoverBtn" class="lyricsCoverWrap" type="button" title="Пауза / Воспроизведение">
+          <div id="lyricsCover" class="lyricsCover">♫</div>
+          <span class="lyricsCoverPlay" aria-hidden="true">▶</span>
+        </button>
+        <div class="lyricsShowcaseMeta">
+          <div class="lyricsBadges">
+            <span id="lyricsSourcePill" class="lyricsPill">RESONANCE</span>
+            <span id="lyricsKindPill" class="lyricsPill accent hidden">КАРАОКЕ</span>
+          </div>
+          <h2 id="lyricsTitle">Выбери трек</h2>
+          <p id="lyricsArtist">Resonance</p>
+        </div>
+      </aside>
+
+      <div class="lyricsViewportWrap">
+        <div id="lyricsScroll" class="lyricsScroll" tabindex="0">
+          <div id="lyricsLines" class="lyricsLines"></div>
+        </div>
+        <button id="lyricsFollowBtn" class="lyricsFollowBtn hidden" type="button">↓ К текущей строке</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="dock">
+    <div class="dockGlow" aria-hidden="true"></div>
+
+    <div class="current">
+      <div class="miniWrap">
+        <div id="mini" class="thumb">♫</div>
+      </div>
+      <div class="currentMeta">
+        <strong id="current">Выбери трек</strong>
+        <small id="artist">Resonance</small>
+      </div>
+    </div>
+
+    <div class="transport">
+      <div class="keys">
+        <button id="shuffle" class="toggleBtn" title="Перемешать" aria-label="Перемешать">⇄</button>
+        <button id="prev" title="Предыдущий трек (⌘←)" aria-label="Предыдущий трек">❮</button>
+        <button id="play" title="Воспроизведение или пауза (Пробел)" aria-label="Воспроизвести">▶</button>
+        <button id="next" title="Следующий трек (⌘→)" aria-label="Следующий трек">❯</button>
+        <button id="repeat" class="toggleBtn" title="Повтор выключен" aria-label="Повтор">↻</button>
+      </div>
+
+      <div class="waveDock">
+        <time id="elapsed">0:00</time>
+        <div id="waveWrap" class="waveWrap" role="slider" tabindex="0" aria-label="Волна и позиция воспроизведения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <canvas id="waveCanvas"></canvas>
+          <div id="waveTip" class="waveTip hidden">0:00</div>
+        </div>
+        <time id="duration">0:00</time>
+      </div>
+    </div>
+
+    <div class="rightControls">
+      <button id="lyricsBtn" class="lyricsBtn" type="button" disabled title="Текст и караоке (L)" aria-label="Текст песни и караоке" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h10M5 17h7m8-4.5v5a1.8 1.8 0 1 1-1.35-1.74V11.8l3.85-.95v5a1.8 1.8 0 1 1-1.35-1.74" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <i class="lyricsDot" aria-hidden="true"></i>
+      </button>
+      <div class="volumeBox">
+        <button id="mute" title="Без звука" aria-label="Без звука">🔊</button>
+        <input id="volume" type="range" min="0" max="100" value="85" aria-label="Громкость">
+      </div>
+      <button id="official" class="external" title="Открыть встроенное окно сервиса внутри Resonance">Окно сервиса</button>
+    </div>
+  </footer>
+
+  <audio id="audio"></audio>
+  <script src="studio.js"></script>
+</body>
+</html>
