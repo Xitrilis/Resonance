@@ -13,9 +13,9 @@
 
 Поставь альбом из Яндекс Музыки, добавь следом ремикс с SoundCloud и пару треков из Spotify. Если у тебя на диске лежит запись концерта, её тоже можно добавить в эту же очередь. Переключать треки можно медиаклавишами Mac.
 
-https://github.com/user-attachments/assets/b5ec6e6b-1d9e-4546-94e1-c7a9cfef0c51
+[Скачать оригинал ролика со звуком · 1080p, 60 кадров/с · 83,7 МБ](https://github.com/Xitrilis/Resonance/releases/download/v3.0/Resonance-Promo-v6.2.mp4)
 
-[Открыть оригинал промо со звуком · 36 секунд · 1080p / 60 fps](https://github.com/Xitrilis/Resonance/releases/download/v3.0/Resonance-Promo-v6.2.mp4)
+https://github.com/user-attachments/assets/27b49b4d-6ff7-4c8b-8970-97fb4cf112fa
 
 ## Первый запуск
 
