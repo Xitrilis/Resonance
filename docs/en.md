@@ -4,9 +4,9 @@
 
 Queue an album from Yandex Music, a SoundCloud remix, a track from Spotify and a recording from your Mac. One set of media controls handles all four sources.
 
-https://github.com/user-attachments/assets/b5ec6e6b-1d9e-4546-94e1-c7a9cfef0c51
+[Download the original film with sound · 1080p at 60 fps · 83.7 MB](https://github.com/Xitrilis/Resonance/releases/download/v3.0/Resonance-Promo-v6.2.mp4)
 
-[Watch the original film with sound · 36 seconds · 1080p at 60 fps](https://github.com/Xitrilis/Resonance/releases/download/v3.0/Resonance-Promo-v6.2.mp4)
+https://github.com/user-attachments/assets/27b49b4d-6ff7-4c8b-8970-97fb4cf112fa
 
 ## Get started
 
