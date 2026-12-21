@@ -1,0 +1,16 @@
+.DS_Store
+/outputs/
+.build/
+DerivedData/
+*.xcuserstate
+*.xcuserdata/
+node_modules/
+.env
+.env.*
+*.log
+*.dSYM/
+*.app/
+*.mp4
+*.mov
+*.zip
+*.dmg
